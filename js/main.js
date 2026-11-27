@@ -4,7 +4,6 @@
   const progressBar = document.querySelector('.progress span');
   const themeToggle = document.getElementById('themeToggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('primary-links');
 
   /* Theme -------------------------------------------------------------- */
@@ -32,29 +31,6 @@
     }
   });
 
-  /* Mobile navigation --------------------------------------------------- */
-  const closeMenu = () => {
-    if (!menuToggle || !navLinks) return;
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Open navigation');
-    navLinks.classList.remove('is-open');
-  };
-
-  menuToggle?.addEventListener('click', () => {
-    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', String(!isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-    navLinks?.classList.toggle('is-open', !isOpen);
-  });
-
-  navLinks?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', closeMenu);
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
-  });
-
   /* Header state + reading progress ------------------------------------- */
   const updateOnScroll = () => {
     header?.classList.toggle('is-scrolled', window.scrollY > 12);
@@ -71,7 +47,7 @@
   updateOnScroll();
 
   /* Active navigation link ---------------------------------------------- */
-  const sectionLinks = [...document.querySelectorAll('#primary-links a[href^="#"]')];
+  const sectionLinks = [...(navLinks?.querySelectorAll('a[href^="#"]') || [])];
   const linkedSections = sectionLinks
     .map((link) => ({ link, section: document.querySelector(link.getAttribute('href')) }))
     .filter(({ section }) => section);

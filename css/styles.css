@@ -56,6 +56,8 @@ html {
 
 body {
     margin: 0;
+    /* Desktop-only layout: the page keeps its full width on every screen. */
+    min-width: 1080px;
     background:
         radial-gradient(820px 520px at 84% -10%, color-mix(in srgb, var(--accent) var(--glow), transparent), transparent 70%),
         radial-gradient(680px 460px at -12% 34%, color-mix(in srgb, var(--accent) calc(var(--glow) / 2), transparent), transparent 72%),
@@ -113,6 +115,9 @@ ul {
     letter-spacing: .14em;
     text-transform: uppercase;
     color: var(--muted);
+    font-family: "Gravitas One", serif;
+    font-weight: 400;
+    font-style: normal;
 }
 
 .skip-link {
@@ -283,36 +288,6 @@ ul {
     display: none;
 }
 
-.menu-toggle {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0 9px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
-    cursor: pointer;
-}
-
-.menu-toggle span {
-    display: block;
-    width: 100%;
-    height: 1.5px;
-    background: var(--text);
-    transition: transform .25s ease, opacity .25s ease;
-}
-
-.menu-toggle[aria-expanded="true"] span:first-child {
-    transform: translateY(3.25px) rotate(45deg);
-}
-
-.menu-toggle[aria-expanded="true"] span:last-child {
-    transform: translateY(-3.25px) rotate(-45deg);
-}
-
 /* Hero --------------------------------------------------------------------- */
 
 .hero {
@@ -352,6 +327,9 @@ ul {
     letter-spacing: .18em;
     text-transform: uppercase;
     color: var(--muted);
+    font-family: "Acme", sans-serif;
+    font-weight: 400;
+    font-style: normal;
 }
 
 .hero .name {
@@ -369,6 +347,10 @@ ul {
 }
 
 .intro {
+    font-family: "Agrave Pro", cursive;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
     max-width: 46ch;
     margin-bottom: 2rem;
     color: var(--muted);
@@ -419,6 +401,9 @@ ul {
 .hero-note {
     margin-top: 1.35rem;
     letter-spacing: .1em;
+    font-family: "Gravitas One", serif;
+    font-weight: 400;
+    font-style: normal;
 }
 
 .hero-index {
@@ -467,6 +452,15 @@ ul {
     padding: .85rem 1.1rem;
     border-bottom: 1px solid var(--line);
     background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+
+.header {
+
+    font-family: "BBH Bogle", system-ui;
+    font-weight: 40000;
+    font-style: normal;
+
+
 }
 
 .dots {
@@ -607,9 +601,13 @@ h2 {
 }
 
 .about-copy p {
+    font-family: "Agrave Pro", cursive;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
     max-width: 54ch;
     color: var(--muted);
-    line-height: 1.85;
+    line-height: 1.8;
 }
 
 .about-copy p+p {
@@ -671,25 +669,10 @@ h2 {
 
 .preview {
     position: relative;
-    display: grid;
-    place-items: center;
     height: 9.5rem;
     border-bottom: 1px solid var(--line);
     overflow: hidden;
     background: var(--surface-2);
-}
-
-.preview::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(var(--line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 26px 26px;
-    opacity: .5;
-    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 78%);
-    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 78%);
 }
 
 .preview::after {
@@ -709,21 +692,6 @@ h2 {
 
 .preview-c {
     --tint: #f2b27a;
-}
-
-.preview-num {
-    position: absolute;
-    top: .9rem;
-    left: 1.05rem;
-    z-index: 1;
-}
-
-.glyph {
-    position: relative;
-    z-index: 1;
-    font: 500 3.2rem/1 var(--mono);
-    letter-spacing: -.06em;
-    color: color-mix(in srgb, var(--tint) 82%, var(--text));
 }
 
 .card-body {
