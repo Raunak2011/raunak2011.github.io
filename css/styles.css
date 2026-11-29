@@ -375,11 +375,6 @@ ul {
 }
 
 .intro {
-    font-family: "Agrave Pro", cursive;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-    max-width: 46ch;
     margin-bottom: 2rem;
     color: var(--muted);
     font-size: 1.05rem;
@@ -629,11 +624,7 @@ h2 {
 }
 
 .about-copy p {
-    font-family: "Agrave Pro", cursive;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-    max-width: 54ch;
+    
     color: var(--muted);
     line-height: 1.8;
 }
