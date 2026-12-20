@@ -2,25 +2,24 @@
 <html lang="en" data-theme="dark">
 
 <head>
-
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0e1310">
+    <meta name="theme-color" content="#080b0c">
     <meta name="description"
-        content="Raunak — a student learning Java, Spring Boot and the web. Projects, experiments and things I am figuring out.">
+        content="Raunak — student developer learning Java, Spring Boot, and the web. Journey, projects, and steady progress.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Raunak — Student Developer">
     <meta property="og:description"
-        content="A student learning Java, Spring Boot and the web. Small projects, honest experiments and a portfolio in progress.">
+        content="A student developer learning Java, Spring Boot, and web development. Building small, clean projects along the way.">
     <meta name="twitter:card" content="summary">
     <title>Raunak — Student Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=10">
-    <link rel="icon" type="image/x-icon" href="image/favicon.ico">
+    <link rel="stylesheet" href="css/styles.css?v=20">
+    <link rel="icon" type="image/x-icon" href="image/favicon.ico.ico">
     <script>
         (function () {
             document.documentElement.classList.add('js');
@@ -28,18 +27,24 @@
             try { t = localStorage.getItem('theme') || 'dark'; } catch (e) { }
             document.documentElement.setAttribute('data-theme', t);
             var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', t === 'light' ? '#f5f7f0' : '#0e1310');
+            if (meta) meta.setAttribute('content', t === 'light' ? '#f4f7f6' : '#080b0c');
         })();
     </script>
 </head>
 
 <body>
-    <div class="progress" aria-hidden="true"><span></span></div>
-    <header class="site-header">
-        <div class="nav shell">
-            <span class="mono">Student <span class="accent">Developer
-                </span></span>
-            <button class="theme-toggle" id="themeToggle" type="button" title="Toggle theme"
+
+    <canvas id="sphereCanvas" aria-hidden="true"></canvas>
+
+
+    <header class="pill-header">
+        <div class="pill-nav">
+            <a class="pill-brand mono" href="#top">
+                <i class="status-dot" aria-hidden="true"></i>
+                <span>Student <span class="accent">Developer</span></span>
+            </a>
+
+            <button class="theme-btn" id="themeToggle" type="button" title="Toggle theme"
                 aria-label="Switch to light theme" aria-pressed="false">
                 <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -53,146 +58,175 @@
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
             </button>
+
+            <div class="pill-progress" aria-hidden="true"><span id="scrollBar"></span></div>
         </div>
     </header>
 
     <main id="main">
-        <section class="hero shell" id="top">
+        <!-- HERO -->
+        <section class="hero container" id="top">
+            <div class="hero-status enter" style="--d: 0ms">
+                <span class="badge-live mono">
+                    <i class="status-dot" aria-hidden="true"></i>
+                    Currently learning
+                </span>
+
+            </div>
+
             <div class="hero-copy">
-                <h1>
-                    <span class="greet">Hi, I&rsquo;m</span>
-                    <span class="name">Raunak<span class="period">.</span></span>
+                <h1 class="hero-name enter" style="--d: 80ms">
+                    Raunak<span class="accent">.</span>
                 </h1>
-                <p class="intro">I&rsquo;m new to coding and curious about how things work under the hood. Right now
-                    I&rsquo;m learning Java, HTML, CSS, and JavaScript while building small projects on the web.</p>
-                <div class="hero-actions">
-                    <a class="btn primary" href="#work">See my creations <span aria-hidden="true">→</span></a>
-                </div>
-                <p class="hero-note mono">Always learning · Always building</p>
-            </div>
 
-            <div class="terminal" aria-hidden="true">
-                <div class="terminal-bar">
-                    <span class="dots"><i></i><i></i><i></i></span>
-                    <span class="file mono">Raunak.java</span>
-                </div>
-                <pre><code><span class="c">// still figuring things out</span>
-<span class="k">public class</span> <span class="f">Raunak</span> {
+                <p class="hero-role enter" style="--d: 140ms">
+                    <span class="underline-accent">Student</span> Developer
+                </p>
 
-  <span class="k">String</span> role = <span class="s">"student developer"</span>;
-  <span class="k">String</span>[] learning = {
-    <span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>,
-    <span class="s">"web interactions"</span>
-  };
+                <p class="hero-cycle mono enter" style="--d: 200ms">
+                    <span class="cycle-prefix">LEARNING //</span>
+                    <span class="cycle-slot"><span class="accent" id="cycleWord">JAVA</span></span>
+                </p>
 
-  <span class="k">boolean</span> curious = <span class="k">true</span>;
+                <p class="hero-summary enter" style="--d: 260ms">
+                    I&rsquo;m new to coding and curious about how software works under the hood. Right now I&rsquo;m
+                    exploring Java, Spring Boot, and the web &mdash; building clean, working things one step at a time.
+                </p>
 
-  <span class="k">void</span> keepGoing() {
-    <span class="k">while</span> (curious) {
-      learn();
-      build();
-    }
-  }
-}<span class="caret"></span></code></pre>
-                <div class="terminal-status mono">
-                    <span class="branch">main</span>
-                    <span>UTF-8</span>
-                    <span>Ln 18, Col 2</span>
+                <div class="hero-actions enter" style="--d: 320ms">
+                    <a class="cta-solid" href="#work">
+                        <span>View projects</span>
+                        <span class="arr" aria-hidden="true">→</span>
+                    </a>
+                    <a class="cta-ghost" href="#journey">Journey</a>
+                    <a class="cta-mono mono" href="https://github.com/raunak2011" target="_blank"
+                        rel="noopener noreferrer">
+                        <span>GitHub</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
                 </div>
             </div>
 
-            <div class="hero-index mono">
-                <span>Portfolio / 2026</span>
+            <div class="hero-meta mono enter" style="--d: 380ms">
+                <div class="meta-pair">
+                    <span><b class="meta-k">YEAR</b> 2026</span>
+                    <span><b class="meta-k">FOCUS</b> Java · Spring Boot · HTML · CSS · JS</span>
+                </div>
                 <a class="scroll-hint" href="#about">Scroll <span aria-hidden="true">↓</span></a>
             </div>
         </section>
 
-        <section class="section shell" id="about">
+        <!-- ABOUT -->
+        <section class="section container" id="about">
             <div class="section-head reveal">
-                <p class="kicker mono">About me</p>
-                <h2>Curious by nature.<br><span class="accent">Creative by choice.</span></h2>
+                <p class="eyebrow mono">About</p>
+                <h2 class="section-title">Curious by nature.<br><span class="accent">Creative by choice.</span></h2>
             </div>
 
-            <div class="about-grid">
-                <div class="about-copy reveal">
+            <div class="about-layout">
+                <div class="about-prose reveal">
                     <p>I&rsquo;m Raunak, a student developer just getting started with programming. I&rsquo;m drawn to
-                        the space where creativity meets technology, where a small observation can become
-                        something useful, thoughtful, and real.</p>
-                    <p>This site is my corner of the internet: a place to track what I&rsquo;m learning and share what
-                        I&rsquo;m building. Expect it to grow as I do.</p>
-                </div>
-
-                <div class="skills reveal">
-                    <div class="skill-group">
-                        <p class="skill-label mono">Things I enjoy</p>
-                        <ul class="tags">
-                            <li>Visual design</li>
-                            <li>Creative coding</li>
-                            <li>Building ideas</li>
-                        </ul>
-                    </div>
-                    <div class="skill-group">
-                        <p class="skill-label mono">Currently learning</p>
-                        <ul class="tags learning">
-                            <li>Java</li>
-                            <li>Spring Boot</li>
-                            <li>Programming basics</li>
-                            <li>Web interactions</li>
-                        </ul>
-                    </div>
+                        the space where clean visual craft meets practical logic &mdash; where a small observation can
+                        become something useful and real.</p>
+                    <p>This site is my corner of the internet: an honest place to track what I&rsquo;m learning and
+                        show what I&rsquo;m building as I grow.</p>
                 </div>
             </div>
         </section>
 
-        <section class="section shell" id="work">
+        <section class="section container" id="journey">
             <div class="section-head reveal">
-                <p class="kicker mono">Projects</p>
-                <h2>My first two <span class="accent">creations.</span></h2>
+                <p class="eyebrow mono">Experience</p>
+                <h2 class="section-title">The journey <span class="accent">so far.</span></h2>
             </div>
-            <div class="projects">
-                <article class="card reveal">
-                    <div class="preview preview-a" aria-hidden="true">
-                        <div class="mock-browser">
-                            <div class="mock-bar"><i></i><i></i><i></i></div>
-                            <div class="mock-content">
-                                <span class="mock-pill"></span>
-                                <span class="mock-line wide"></span>
-                                <span class="mock-line mid"></span>
-                                <div class="mock-grid"><span></span><span></span></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <p class="stack mono">HTML · CSS · JavaScript</p>
-                        <h3>Portfolio Website</h3>
-                        <p>A personal website showcasing my skills, projects, and journey as a developer.</p>
-                        <a class="card-link" href="https://github.com/raunak2011/raunak2011" target="_blank"
-                            rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+
+            <div class="timeline" id="timeline">
+                <div class="tl-track" aria-hidden="true">
+                    <div class="tl-fill" id="tlFill"></div>
+                    <span class="tl-orb" id="tlOrb"></span>
+                </div>
+
+                <article class="tl-item reveal" data-tl>
+                    <span class="tl-node" aria-hidden="true"></span>
+                    <div class="tl-card">
+                        <span class="tl-year mono">2025</span>
+                        <h3>Saw Java</h3>
+                        <p>First look at Java &mdash; sparked the curiosity to understand how code works behind the
+                            scenes.</p>
                     </div>
                 </article>
 
-                <article class="card reveal">
-                    <div class="preview preview-b" aria-hidden="true">
-                        <div class="mock-tiles">
-                            <span class="tile"><i>÷</i><b>Calc</b></span>
-                            <span class="tile"><i>#</i><b>TicTac</b></span>
-                            <span class="tile"><i>◷</i><b>Age</b></span>
-                            <span class="tile"><i>◎</i><b>Cam</b></span>
-                        </div>
+                <article class="tl-item reveal" data-tl>
+                    <span class="tl-node" aria-hidden="true"></span>
+                    <div class="tl-card">
+                        <span class="tl-year mono">2026 <span class="tl-badge">CURRENT</span></span>
+                        <h3>Started learning programming</h3>
+                        <p>Began hands-on learning with Java, Spring Boot, HTML, CSS, and JavaScript, shipping small
+                            projects along the way.</p>
                     </div>
-                    <div class="card-body">
-                        <p class="stack mono">JavaScript · HTML · CSS</p>
-                        <h3>Useful Tools</h3>
-                        <p>A web app combining three handy utilities &mdash; an age calculator, calculator, and camera
-                            &mdash; along with an interactive Tic-Tac-Toe game.</p>
-                        <a class="card-link" href="https://tic-tac-to-ebon.vercel.app/" target="_blank"
-                            rel="noopener noreferrer">View Website<span aria-hidden="true">↗</span></a>
+                </article>
+            </div>
+        </section>
+        <section class="section container" id="work">
+            <div class="section-head reveal">
+                <p class="eyebrow mono">Projects</p>
+                <h2 class="section-title">My first two <span class="accent">creations.</span></h2>
+            </div>
+
+            <div class="work-grid">
+                <article class="project-card reveal">
+                    <div class="proj-top">
+                        <p class="proj-stack mono">HTML · CSS · JavaScript</p>
+                        <i class="status-dot" aria-hidden="true"></i>
+                    </div>
+                    <h3>Portfolio Website</h3>
+                    <p class="proj-desc">A minimal, responsive personal portfolio featuring a floating pill bar,
+                        dark/light theme transitions, an interactive particle sphere, and a scroll-linked journey
+                        timeline.</p>
+
+                    <button class="cmd-bar mono" type="button" data-copy="https://github.com/raunak2011/raunak2011"
+                        title="Click to copy link">
+                        <span class="cmd-text"><b>$</b> git clone raunak2011/raunak2011</span>
+                        <span class="cmd-badge">Copy</span>
+                    </button>
+
+                    <div class="proj-foot">
+                        <a class="proj-link mono" href="https://github.com/raunak2011/raunak2011" target="_blank"
+                            rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="project-card reveal">
+                    <div class="proj-top">
+                        <p class="proj-stack mono">JavaScript · HTML · CSS</p>
+                        <i class="status-dot" aria-hidden="true"></i>
+                    </div>
+                    <h3>Useful Tools</h3>
+                    <p class="proj-desc">A browser utility suite combining three practical tools &mdash; an age
+                        calculator, calculator, and camera &mdash; along with an interactive Tic-Tac-Toe game.</p>
+
+                    <button class="cmd-bar mono" type="button" data-copy="https://tic-tac-to-ebon.vercel.app/"
+                        title="Click to copy link">
+                        <span class="cmd-text"><b>$</b> open tic-tac-to-ebon.vercel.app</span>
+                        <span class="cmd-badge">Copy</span>
+                    </button>
+
+                    <div class="proj-foot">
+
+                        <a class="proj-link mono" href="https://tic-tac-to-ebon.vercel.app/" target="_blank"
+                            rel="noopener noreferrer">View website <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
             </div>
         </section>
     </main>
-    <script src="js/main.js?v=10" defer></script>
+
+    <footer class="footer container mono">
+        <span>Raunak &copy; 2026</span>
+        <span id="footerClock">--:--</span>
+    </footer>
+
+    <script src="js/main.js?v=20" defer></script>
 </body>
 
 </html>
